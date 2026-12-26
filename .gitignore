@@ -1,3 +1,4 @@
 .github
 .venv
 Pipfile
+node_modules

@@ -266,6 +266,7 @@ select option {
 
 /* === BRUTALIST CARDS === */
 .case-card {
+    position: relative;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -273,6 +274,27 @@ select option {
     border-color: var(--black) !important;
     transform: translateY(-4px);
     box-shadow: 8px 8px 0 var(--accent-bg);
+}
+
+.case-button {
+    text-align: left;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.case-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.case-card:focus-within {
+    outline: 2px solid var(--black);
+    outline-offset: -2px;
+}
+
+button.case-button:focus-visible {
+    outline: none;
 }
 
 .oss-card {
@@ -284,7 +306,7 @@ select option {
     background: var(--black) !important;
 }
 
-.oss-card:hover h4,
+.oss-card:hover h3,
 .oss-card:hover p,
 .oss-card:hover span {
     color: white !important;
@@ -329,8 +351,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
+textarea:focus-visible {
     outline: 2px solid var(--black);
     outline-offset: 2px;
 }
@@ -344,8 +365,11 @@ textarea:focus-visible,
         scroll-behavior: auto !important;
     }
 
-    .marquee-track {
-        animation: none;
+    /* scroll-timeline and delayed animations ignore the short duration above */
+    .marquee-track,
+    [class*="reveal-"],
+    [class*="hero-animate-"] {
+        animation: none !important;
     }
 }
 

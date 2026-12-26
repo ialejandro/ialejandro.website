@@ -1,0 +1,9 @@
+/* Source of tailwind.css. Build command in README.md. */
+@import "tailwindcss" source(none);
+@source "./index.html";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
