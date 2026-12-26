@@ -1,6 +1,9 @@
-/* Source of tailwind.css. Build command in README.md. */
+/* Source of tailwind.css. Build:
+   npm i --no-save tailwindcss@4.2.4 @tailwindcss/cli@4.2.4
+   npx tailwindcss -i input.css -o tailwind.css --minify */
 @import "tailwindcss" source(none);
-@source "./index.html";
+@source "./en/index.html";
+@source "./es/index.html";
 
 @theme {
   --font-display: "Space Grotesk", sans-serif;
